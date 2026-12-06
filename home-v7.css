@@ -1,0 +1,55 @@
+/* Social Quiz 7.0 — homepage refinement */
+.hero{grid-template-columns:minmax(0,1.02fr) minmax(300px,.98fr);column-gap:34px;row-gap:20px;padding:42px 0 30px}
+.hero-copy{grid-column:1;grid-row:1;align-self:center}
+.hero-art{grid-column:2;grid-row:1;min-height:286px}
+.hero-strip{grid-column:1/-1;grid-row:2}
+.quick-search{grid-column:1/-1;grid-row:3;position:relative}
+.search-results{top:calc(100% + 7px);left:0;right:0}
+.bank-count{grid-column:1/-1;grid-row:4;margin:0!important;padding:10px 15px!important;border-radius:13px!important;gap:10px!important;background:#fff!important}
+.bank-count strong{font-size:21px!important;color:#24392b}
+.bank-count span{letter-spacing:.1em!important}
+.mode-grid{grid-template-columns:1.15fr 1fr 1fr;gap:13px}
+.mode-card{min-height:184px;padding:20px 21px}
+.image-mode-card{background:linear-gradient(145deg,#fff 55%,#f0f6f0);border-color:#dce8de}
+.image-mode-card .mode-icon{background:#e8f1e9!important;color:#456b50}
+.mode-cta{display:inline-flex;margin-top:17px;padding:8px 11px;border-radius:9px;background:#20372a;color:#fff;font-size:10px;font-weight:800}
+.mode-info{cursor:default;box-shadow:none;background:#fafbfa}
+.mode-info:after{display:none}
+.mode-info .mode-icon{margin-bottom:18px}
+.subject-grid{gap:13px}
+.subject{min-height:132px;padding:17px 16px}
+.subject small{line-height:1.55}
+.record-dashboard{border-radius:24px}
+footer{align-items:center}
+@media(max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:17px;padding:28px 0 24px}
+ .hero-copy{grid-column:1;grid-row:1}
+ .hero-art{grid-column:1;grid-row:2;min-height:190px;max-height:210px;border-radius:23px}
+ .hero-art svg{width:min(78%,340px);max-height:190px}
+ .hero-strip{grid-column:1;grid-row:3;margin-top:0}
+ .quick-search{grid-column:1;grid-row:4}
+ .bank-count{grid-column:1;grid-row:5}
+ .mode-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .mode-card{min-height:165px;padding:17px}
+ .image-mode-card{grid-column:1/-1;min-height:155px}
+ .mode-icon{width:43px;height:43px;border-radius:14px;margin-bottom:15px}
+ .mode-info .mode-icon{margin-bottom:13px}
+ .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .subject{min-height:116px;padding:15px}
+ .subject:last-child{grid-column:auto}
+ .subject .dot{margin-bottom:14px}
+ .record-topline{gap:12px}
+}
+@media(max-width:420px){
+ .hero-art{min-height:170px;max-height:180px}
+ .hero-art svg{width:82%}
+ .hero-strip{padding:16px!important}
+ .hero-strip strong{font-size:12px}
+ .hero-strip small{font-size:10px;line-height:1.6}
+ .mode-grid{grid-template-columns:1fr 1fr}
+ .mode-card{min-height:158px;padding:15px}
+ .mode-card strong{font-size:15px}
+ .mode-card small{font-size:10px}
+ .image-mode-card{min-height:145px}
+ .bank-count span{font-size:8px!important}
+}
