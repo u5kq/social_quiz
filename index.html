@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#17191d">
 <meta name="apple-mobile-web-app-title" content="Social Quiz">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%2317191d%27/%3E%3Cpath d=%27M14 19c8-3 14-1 18 3 4-4 10-6 18-3v27c-8-3-14-1-18 3-4-4-10-6-18-3z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.5%27/%3E%3Cpath d=%27M32 22v27%27 stroke=%27%2397b8a3%27 stroke-width=%273%27/%3E%3C/svg%3E">
-<meta name="description" content="画像・カード・データで学ぶ5教科対応のビジュアル学習サービス Social Quiz">
+<meta name="description" content="画像・図解・地図・グラフから考える高校入試対策クイズ Social Quiz">
 <title>Social Quiz｜Visual Learning</title>
 <style>
 :root{--bg:#f4f5f6;--paper:#fff;--ink:#17191d;--muted:#747b84;--line:#e5e7eb;--dark:#17191d;--accent:#5d7c6c;--radius:22px}
@@ -21,7 +21,7 @@
 <header class="topbar"><a class="brand-wrap" href="./" aria-label="Social Quiz ホーム"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Social Quiz ロゴ"><rect width="64" height="64" rx="18" fill="#17191d"/><path d="M13 18.5c8-3 14-1 19 3.5 5-4.5 11-6.5 19-3.5v28c-8-3-14-1-19 3.5-5-4.5-11-6.5-19-3.5z" fill="none" stroke="#fff" stroke-width="3.3" stroke-linejoin="round"/><path d="M32 22v27" stroke="#9bbba6" stroke-width="3.2" stroke-linecap="round"/><circle cx="48" cy="15" r="5" fill="#9bbba6"/></svg><div class="brand">Social Quiz<span>LEARNING STUDIO</span></div></a><nav class="topnav" aria-label="メインナビゲーション"><button type="button" data-scroll="modes">学習モード</button><button type="button" data-scroll="subjects">教科</button><button type="button" data-scroll="records">記録</button></nav><div class="topnote">VISUAL LEARNING</div></header>
 <main id="home">
 <section class="hero">
-<div class="hero-copy"><div class="eyebrow">VISUAL LEARNING PLATFORM</div><h1>見て、気づいて、<br>解けるって楽しい。</h1><p>画像・図解・カード・データで学ぶ5教科。眺めるだけじゃない、発見から始まる学習体験へ。</p></div>
+<div class="hero-copy"><div class="eyebrow">VISUAL LEARNING PLATFORM</div><h1>見て、気づいて、<br>解けるって楽しい。</h1><p>地図・図表・実験図・資料を読み解く、5教科の高校入試対策。画像を見て考える力を鍛えよう。</p></div>
 <div class="hero-art" aria-label="画像から学ぶビジュアル学習のイメージ">
 <svg viewBox="0 0 460 290" role="img" aria-label="地図、図形、グラフを組み合わせた学習イラスト">
 <g transform="translate(36 35) rotate(-8 100 100)"><rect x="20" y="20" width="170" height="195" rx="18" fill="#fff" stroke="#d6e1d7" stroke-width="2"/><path d="M56 75l28-20 26 14 14-8 27 25-11 32-25 13-19-9-20 12-24-20z" fill="#b7d1bb"/><path d="M76 91l19-8 15 12-5 19-20 3-14-12z" fill="#79a985"/><path d="M45 160h120M45 174h82" stroke="#e1e9e2" stroke-width="7" stroke-linecap="round"/><circle cx="145" cy="51" r="11" fill="#e9c77b"/></g>
@@ -33,13 +33,8 @@
 <div class="hero-strip"><div><strong>今日の学びを、ここから。</strong><small>ひとつの発見が、理解につながる。</small></div><div class="mark">✳</div></div>
 <div class="quick-search"><span aria-hidden="true">⌕</span><input id="siteSearch" type="search" placeholder="教科・学習モードを検索" autocomplete="off" aria-label="教科・学習モードを検索"></div><div class="search-results" id="searchResults" role="listbox"></div>
 </section>
-<div class="section-head" id="modes"><h2>学習モード</h2><p>目的に合わせて選ぼう</p></div>
-<section class="mode-grid">
-<button class="mode-card" data-mode="flash"><div class="mode-icon" style="background:#edf5ef">▤</div><strong>Flash Cards</strong><small>画像やヒントを見ながら、知識を覚える・復習する。</small></button>
-<button class="mode-card" data-mode="image"><div class="mode-icon" style="background:#eef3fa">▧</div><strong>Image Quiz</strong><small>地図・図・イラストなど、視覚情報から答えを見つける。</small></button>
-<button class="mode-card" data-mode="data"><div class="mode-icon" style="background:#f8f2e9">▥</div><strong>Data Quiz</strong><small>グラフ・統計・数値を読み取り、根拠をもって答える。</small></button>
-</section>
-<div class="section-head" id="subjects"><h2>教科から探す</h2><p>5教科から選択</p></div>
+<div class="section-head" id="modes"><h2>画像クイズに挑戦</h2><p>視覚資料から考える入試トレーニング</p></div>
+<section class="mode-grid image-mode-grid"><button class="mode-card image-main-mode" data-mode="image"><div class="mode-icon" style="background:#eaf2eb">◉</div><strong>Image Quiz</strong><small>地図・図形・実験図・歴史資料・英文場面・グラフを見て解く。5教科の入試頻出テーマに挑戦。</small><span class="mode-cta">問題を選ぶ →</span></button></section><div class="section-head" id="subjects"><h2>教科から探す</h2><p>5教科から選択</p></div>
 <section class="subject-grid">
 <button class="subject" data-id="jp"><i class="dot"></i><strong>国語</strong><small>言葉・漢字・文学</small></button>
 <button class="subject" data-id="math"><i class="dot"></i><strong>数学</strong><small>図形・関数・公式</small></button>
@@ -47,8 +42,12 @@
 <button class="subject" data-id="sci"><i class="dot"></i><strong>理科</strong><small>自然・実験・観察</small></button>
 <button class="subject" data-id="soc"><i class="dot"></i><strong>社会</strong><small>地理・歴史・公民</small></button>
 </section>
-<div class="section-head" id="records"><h2>学習の記録</h2><p>この端末に保存</p></div>
-<section class="panel"><div class="history-grid"><div class="history-stat"><strong id="statCards">0</strong><small>カード学習数</small></div><div class="history-stat"><strong id="statQuiz">0</strong><small>クイズ回答数</small></div><div class="history-stat"><strong id="statKnown">0</strong><small>覚えたカード</small></div></div><p class="notice">ログイン不要で利用できます。学習記録はこの端末のブラウザ内に保存されます。端末変更やブラウザデータ削除時には引き継がれません。</p></section>
+<div class="section-head" id="records"><h2>学習ダッシュボード</h2><p>挑戦の積み重ねを見える化</p></div>
+<section class="panel record-panel"><div class="history-grid"><div class="history-stat"><strong id="statQuiz">0</strong><small>累計回答数</small></div><div class="history-stat"><strong id="statAccuracy">0%</strong><small>正答率</small></div><div class="history-stat"><strong id="statBestStreak">0</strong><small>最高連続正解</small></div><div class="history-stat"><strong id="statToday">0</strong><small>今日の挑戦</small></div></div>
+<div class="record-section"><div class="record-title"><b>今週のチャレンジ</b><span id="weekSummary">0 / 7 日</span></div><div class="week-bars" id="weekBars"></div></div>
+<div class="record-section"><div class="record-title"><b>教科別の正答率</b><span>弱点を見つけよう</span></div><div id="subjectStats" class="subject-stats"></div></div>
+<div class="record-section"><div class="record-title"><b>復習リスト</b><span id="weakCount">0問</span></div><div id="weakQuestions" class="weak-list"><p class="muted">間違えた問題はここに自動で集まります。</p></div></div>
+<p class="notice">記録はこの端末のブラウザに保存されます。ログイン不要で利用できます。</p></section>
 </main>
 <section id="workspace" class="workspace">
 <button class="back" id="goHome">← ホームに戻る</button>
