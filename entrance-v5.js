@@ -76,7 +76,7 @@
     };
   };
   const originalAnswer=answerQuiz;
-  answerQuiz=function(i){originalAnswer(i);const q=quizSet[quizIndex];const f=$("feedback");if(f&&q.tip)f.innerHTML+= '<div class="memory-tip"><b>覚え方・解き方</b><span>'+q.tip+'</span></div>'};
+  answerQuiz=function(i){originalAnswer(i);const q=quizSet[quizIndex];const f=$("feedback");if(f){const tips={jp:"本文の根拠に線を引き、接続語・指示語・段落末を確認。古文は季節や時刻を表す語も手がかりに。",math:"図の条件を書き出し、使う公式を決めてから代入。証明は仮定・根拠・結論の順に。",en:"場面・話者・目的を整理し、主語と動詞を先に確認。前後の文から代名詞や接続語の意味を判断。",sci:"実験は変える条件を一つにし、他をそろえる。表やグラフは単位・条件・変化に注目。",soc:"地図は凡例、統計は単位と割合・実数を確認。複数資料の地域や年代を対応させる。"};const tip=q.tip||tips[q.subject]||"資料のタイトル・凡例・単位を確認し、答えの根拠を資料から探そう。";f.innerHTML+= '<div class="memory-tip"><b>覚え方・解き方</b><span>'+tip+'</span></div>'}};
   const oldRecord=window.SQRecords;
   if(oldRecord&&oldRecord.render)oldRecord.render();
   document.querySelectorAll(".mode-info").forEach(x=>{x.setAttribute("aria-hidden","true")});
