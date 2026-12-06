@@ -203,8 +203,8 @@
   ]);
   // 47都道府県の県庁所在地クイズを追加
   const prefectures = subjects.soc.decks.find(d=>d.name==="都道府県・県庁所在地 47").items;
-  prefectures.forEach(([pref,capital,region]) => imageQuestions.push({
-    subject:"soc", visual:"🗾", q:pref+"の都道府県庁所在地は？",
+  prefectures.forEach(([pref,capital,region], index) => imageQuestions.push({
+    subject:"soc", visual:"🗾", mapCode:String(index+1).padStart(2,"0"), q:"地図で色がついた都道府県の県庁所在地は？",
     opts:[capital, ...(["札幌市","仙台市","横浜市","名古屋市","大阪市","広島市","福岡市","那覇市"].filter(x=>x!==capital).slice(0,3))],
     a:capital, why:pref+"の都道府県庁所在地は"+capital+"です。"+region+"に属します。"
   }));
