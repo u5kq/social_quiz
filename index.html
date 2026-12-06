@@ -14,12 +14,25 @@
 @media(max-width:760px){.app{padding:0 15px 70px}.topbar{height:62px}.brand-mark{width:32px;height:32px}.brand{font-size:18px}.topnav{gap:0}.topnav button{font-size:11px;padding:9px 7px}.topnote{display:none}.hero{padding:34px 0 24px}.hero-strip{padding:19px 20px}.mode-grid{grid-template-columns:1fr}.mode-card{min-height:130px;padding:18px}.mode-icon{margin-bottom:13px}.subject-grid{grid-template-columns:repeat(2,1fr)}.subject:last-child{grid-column:span 2}.deck-grid{grid-template-columns:1fr 1fr}.section-head{margin-top:28px}.answers{grid-template-columns:1fr}.flash-face{min-height:250px}.work-title h2{font-size:23px}}
 @media(max-width:420px){.deck-grid{grid-template-columns:1fr}.history-grid{grid-template-columns:1fr 1fr}.history-stat:last-child{grid-column:span 2}.hero-strip .mark{font-size:27px}}
 </style>
+<link rel="stylesheet" href="./design-v3.css">
 </head>
 <body>
 <div class="app">
 <header class="topbar"><a class="brand-wrap" href="./" aria-label="Social Quiz ホーム"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Social Quiz ロゴ"><rect width="64" height="64" rx="18" fill="#17191d"/><path d="M13 18.5c8-3 14-1 19 3.5 5-4.5 11-6.5 19-3.5v28c-8-3-14-1-19 3.5-5-4.5-11-6.5-19-3.5z" fill="none" stroke="#fff" stroke-width="3.3" stroke-linejoin="round"/><path d="M32 22v27" stroke="#9bbba6" stroke-width="3.2" stroke-linecap="round"/><circle cx="48" cy="15" r="5" fill="#9bbba6"/></svg><div class="brand">Social Quiz<span>LEARNING STUDIO</span></div></a><nav class="topnav" aria-label="メインナビゲーション"><button type="button" data-scroll="modes">学習モード</button><button type="button" data-scroll="subjects">教科</button><button type="button" data-scroll="records">記録</button></nav><div class="topnote">VISUAL LEARNING</div></header>
 <main id="home">
-<section class="hero"><div class="eyebrow">LEARN BY SEEING, THINKING, REPEATING</div><h1>学びを、もっと<br>視覚的に。</h1><p>カードで覚える。画像から見つける。データを読み解く。5教科の知識を、見て・考えて・身につける学習プラットフォーム。</p><div class="hero-strip"><div><strong>今日の学びを、ここから。</strong><small>自分のペースで、ひとつずつ。</small></div><div class="mark">◫</div></div><div class="quick-search"><span aria-hidden="true">⌕</span><input id="siteSearch" type="search" placeholder="教科・学習モードを検索" autocomplete="off" aria-label="教科・学習モードを検索"></div><div class="search-results" id="searchResults" role="listbox"></div></section>
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">VISUAL LEARNING PLATFORM</div><h1>見て、気づいて、<br>解けるって楽しい。</h1><p>画像・図解・カード・データで学ぶ5教科。眺めるだけじゃない、発見から始まる学習体験へ。</p></div>
+<div class="hero-art" aria-label="画像から学ぶビジュアル学習のイメージ">
+<svg viewBox="0 0 460 290" role="img" aria-label="地図、図形、グラフを組み合わせた学習イラスト">
+<g transform="translate(36 35) rotate(-8 100 100)"><rect x="20" y="20" width="170" height="195" rx="18" fill="#fff" stroke="#d6e1d7" stroke-width="2"/><path d="M56 75l28-20 26 14 14-8 27 25-11 32-25 13-19-9-20 12-24-20z" fill="#b7d1bb"/><path d="M76 91l19-8 15 12-5 19-20 3-14-12z" fill="#79a985"/><path d="M45 160h120M45 174h82" stroke="#e1e9e2" stroke-width="7" stroke-linecap="round"/><circle cx="145" cy="51" r="11" fill="#e9c77b"/></g>
+<g transform="translate(220 18) rotate(7 90 100)"><rect x="14" y="20" width="174" height="205" rx="18" fill="#fff" stroke="#d6e1d7" stroke-width="2"/><path d="M45 166 100 58 157 166Z" fill="#e4efe5" stroke="#699477" stroke-width="4"/><path d="M100 58v108" stroke="#699477" stroke-width="2" stroke-dasharray="4 5"/><circle cx="100" cy="166" r="5" fill="#d8a85b"/><path d="M45 188h112" stroke="#e1e9e2" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(155 174)"><rect x="0" y="0" width="160" height="94" rx="16" fill="#20372a"/><path d="M25 68V45h17v23M56 68V28h17v40M87 68V17h17v51M118 68V38h17v30" fill="#9fc3a6"/><path d="M18 76h125" stroke="#d5e4d8" stroke-width="2" opacity=".7"/></g>
+<circle cx="390" cy="60" r="21" fill="#f3d99d"/><path d="M384 60h12M390 54v12" stroke="#946e31" stroke-width="2" stroke-linecap="round"/>
+</svg><div class="hero-stamp"><b>Learn by seeing</b><span>ひらめきを、学びに変える。</span></div>
+</div>
+<div class="hero-strip"><div><strong>今日の学びを、ここから。</strong><small>ひとつの発見が、理解につながる。</small></div><div class="mark">✳</div></div>
+<div class="quick-search"><span aria-hidden="true">⌕</span><input id="siteSearch" type="search" placeholder="教科・学習モードを検索" autocomplete="off" aria-label="教科・学習モードを検索"></div><div class="search-results" id="searchResults" role="listbox"></div>
+</section>
 <div class="section-head" id="modes"><h2>学習モード</h2><p>目的に合わせて選ぼう</p></div>
 <section class="mode-grid">
 <button class="mode-card" data-mode="flash"><div class="mode-icon" style="background:#edf5ef">▤</div><strong>Flash Cards</strong><small>画像やヒントを見ながら、知識を覚える・復習する。</small></button>
@@ -42,7 +55,8 @@
 <div class="work-title"><h2 id="workHeading">学習</h2><span class="pill" id="workPill">5 SUBJECTS</span></div>
 <div id="workBody"></div>
 </section>
-<footer><span class="footer-brand">◈　Social Quiz</span><span>Learn visually. Think deeply.</span></footer>
+<footer><span class="footer-brand">◈　Social Quiz 3.0</span><span>Learn visually. Think deeply.</span></footer>
+<nav class="mobile-nav" aria-label="クイックナビゲーション"><button data-scroll="home"><span>⌂</span>ホーム</button><button data-scroll="modes"><span>▧</span>モード</button><button data-scroll="subjects"><span>◉</span>教科</button><button data-scroll="records"><span>▤</span>記録</button></nav>
 </div>
 <script>
 const subjects={
