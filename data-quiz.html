@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#214b38">
+<title>社会｜欧文略称クイズ</title>
+<style>
+:root{--green:#214b38;--green2:#2f684c;--pale:#edf4ef;--ink:#1d2922;--muted:#68756d;--line:#dce5de}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+header{background:var(--green);color:white;padding:25px 20px 30px}header .tag{font-size:12px;letter-spacing:.13em;opacity:.8}h1{font-size:25px;margin:10px 0 5px}header p{margin:0;color:#dce9df;font-size:13px}
+main{max-width:620px;margin:-12px auto 40px;padding:0 15px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 5px 18px #1b3d2910}
+h2{font-size:17px;margin:0 0 14px}.sub{color:var(--muted);font-size:13px;line-height:1.7}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:14px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.4;cursor:default}.choices{display:grid;gap:10px;margin-top:18px}.choice{background:white;color:var(--ink);border:1.5px solid var(--line);text-align:left;min-height:54px}.choice:active{background:var(--pale)}.choice.correct{background:#e5f4e9;border-color:#39965a;color:#185d32}.choice.wrong{background:#fff0ed;border-color:#d66b5d;color:#8d3026}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}.secondary{background:#e9efeb;color:var(--green)}select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);margin:8px 0 14px}
+.hidden{display:none}.progress{height:7px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#4e9368;width:0;transition:width .2s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.question{font-size:24px;font-weight:750;line-height:1.45;margin:20px 0 8px;overflow-wrap:anywhere}.feedback{min-height:48px;margin-top:14px;font-weight:700;line-height:1.6}.small{font-size:12px;color:var(--muted)}.score{font-size:42px;color:var(--green);font-weight:800;text-align:center;margin:12px}.review-item{border-top:1px solid var(--line);padding:12px 0;font-size:14px;line-height:1.7}
+
+/* social-quiz-design-refresh */
+:root{
+ --green:#183d30;--green2:#2c654b;--pale:#edf5ef;--ink:#1d2922;
+ --muted:#68756d;--line:#dce5de;--canvas:#f2f6f3;--white:#fff;
+}
+html{min-height:100%;background:var(--canvas)}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#e2eee6 0%,var(--canvas) 48%,#f7f9f7 100%);color:var(--ink);letter-spacing:.01em}
+header{
+ position:relative;overflow:hidden;text-align:center;
+ padding:38px 20px 48px;
+ background:linear-gradient(135deg,#16382d 0%,#245640 58%,#397657 100%);
+ box-shadow:0 12px 30px rgba(20,58,42,.16)
+}
+header:before,header:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+header:before{width:250px;height:250px;right:-95px;top:-150px}
+header:after{width:170px;height:170px;left:-65px;bottom:-125px}
+header .tag{position:relative;font-size:11px;font-weight:800;letter-spacing:.2em;color:#d7e9dc}
+h1{position:relative;font-size:clamp(23px,5vw,29px);font-weight:850;letter-spacing:.02em;margin:13px 0 8px}
+header p{position:relative;color:#dce9df;font-size:13px;letter-spacing:.04em}
+main{position:relative;max-width:660px;margin:-20px auto 44px;padding:0 17px}
+.panel{background:rgba(255,255,255,.98);border:1px solid #e0e9e2;border-radius:22px;padding:23px;margin-bottom:16px;box-shadow:0 8px 28px rgba(28,63,43,.075)}
+h2{font-size:18px;font-weight:850;letter-spacing:.02em;margin:0 0 15px}
+.sub{color:var(--muted);font-size:13px;line-height:1.8}
+label{display:block;font-size:13px;font-weight:750;color:#34483b;margin:18px 0 6px}
+button,select{font:inherit}
+button{border:1px solid transparent;border-radius:13px;padding:14px 17px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 10px rgba(24,61,48,.13);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+button:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 7px 16px rgba(24,61,48,.17);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:focus-visible,select:focus-visible{outline:3px solid #80b496;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+select{width:100%;padding:14px 42px 14px 14px;border:1px solid #d4e0d7;border-radius:13px;background:#fbfdfb;color:var(--ink);margin:5px 0 4px;min-height:49px}
+#start{margin-top:17px;min-height:52px;font-size:15px}
+.choices{display:grid;gap:11px;margin-top:20px}
+.choice{display:flex;align-items:center;min-height:58px;padding:14px 16px;background:#fff;color:var(--ink);border:1.5px solid #dce6de;border-radius:14px;text-align:left;box-shadow:0 2px 7px rgba(30,64,44,.035);line-height:1.5}
+.choice:hover:not(:disabled){background:#f4f9f5;border-color:#9abda5}
+.choice:active{background:var(--pale)}
+.choice.correct{background:#e8f5eb;border:1.5px solid #64a77a;color:#205b34}
+.choice.wrong{background:#fff1ee;border:1.5px solid #d78e83;color:#873d33}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row button{flex:1;min-width:130px}
+.secondary{background:#edf2ee;color:var(--green);border-color:#dce6de;box-shadow:none}
+.hidden{display:none!important}
+.progress{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:14px 0 17px}
+.bar{height:100%;background:linear-gradient(90deg,#438a65,#83b995);width:0;transition:width .25s ease;border-radius:20px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}
+.question{font-size:clamp(23px,5vw,29px);font-weight:850;line-height:1.55;margin:23px 0 10px;overflow-wrap:anywhere;color:#183d30}
+.feedback{min-height:48px;margin-top:16px;padding:10px 12px;font-weight:800;line-height:1.65;border-radius:12px}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.score{font-size:clamp(42px,10vw,54px);color:var(--green);font-weight:900;text-align:center;margin:18px 12px;letter-spacing:.02em}
+.review-item{border-top:1px solid var(--line);padding:14px 3px;font-size:14px;line-height:1.8}
+#total{margin:13px 2px 0}
+#cardFront{font-size:clamp(22px,5vw,29px);overflow-wrap:anywhere}
+#cardBack{overflow-wrap:anywhere}
+#cardRate button{min-width:0}
+.study-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.study-cell{min-width:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.study-cell strong{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:.04em}
+.masked{display:inline-block;min-width:62px;padding:3px 8px;border-radius:7px;background:#e9efeb;color:#718078;letter-spacing:.12em;font-weight:800}
+.reveal-one{margin-top:7px;padding:7px 10px;font-size:11px;border-radius:8px;box-shadow:none}
+@media(max-width:420px){.study-row{gap:6px}.study-cell{font-size:13px}}
+#instruction{display:inline-block;padding:5px 9px;border-radius:7px;background:#edf4ef;color:#41634d;font-weight:700}
+#next{margin-top:8px;min-height:50px}
+@media(max-width:420px){
+ header{padding:32px 16px 42px}
+ main{padding:0 13px}
+ .panel{padding:19px;border-radius:19px}
+ .question{margin-top:19px}
+ .row{gap:8px}
+ .row button{min-width:0;padding:13px 10px}
+}
+@media(prefers-reduced-motion:reduce){button,.bar{transition:none}}
+
+</style>
+<link rel="icon" type="image/svg+xml" href="./icon.svg?v=1"><link rel="apple-touch-icon" href="./icon.svg"></head>
+<body>
+<header><a href="https://u5kq.github.io/folio.jp/account.html" style="position:absolute;right:16px;top:16px;z-index:2;padding:8px 12px;border:1px solid #ffffff66;border-radius:999px;color:#fff;text-decoration:none;font-size:11px;font-weight:700;background:#ffffff12">folio ID ↗</a><div class="tag">SOCIAL STUDIES / QUIZ</div><h1>社会｜欧文略称クイズ</h1><p>中学3年・定期テスト対策</p></header>
+<main>
+<section id="home" class="panel">
+<h2>クイズ設定</h2><div class="sub">出題方向と問題数を選んでスタートしよう。</div>
+<label for="mode">出題モード</label><select id="mode"><option value="choice">4択モード</option><option value="typing">記述打ち込みモード</option></select>
+<label for="direction">出題方向</label><select id="direction"><option value="ja">日本語 → アルファベット</option><option value="en">アルファベット → 日本語</option><option value="mix">ランダム（両方向）</option></select>
+<label for="count">問題数</label><select id="count"><option value="10">10問</option><option value="20">20問</option><option value="all">全問</option></select>
+<button id="start" style="width:100%">クイズを始める</button>
+<button id="openStudy" class="secondary" style="width:100%;margin-top:10px">単語を一覧で暗記する</button>
+<button id="openCards" class="secondary" style="width:100%;margin-top:9px">一問ずつ暗記トレーニング</button>
+<p class="small" id="total"></p>
+</section>
+<section id="cards" class="panel hidden">
+<h2>一問ずつ暗記トレーニング</h2>
+<div class="meta"><span id="cardProgress">1 / 37</span><span id="cardMastered">覚えた 0語</span></div>
+<div class="progress"><div id="cardBar" class="bar"></div></div>
+<p class="sub" id="cardDirection">日本語を見て、略称を思い出そう。</p>
+<div id="cardFront" class="question" style="min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1f6f2;border-radius:16px;padding:20px"></div>
+<div id="cardBack" class="hidden" style="text-align:center;padding:18px;font-size:20px;font-weight:850;color:#245640;line-height:1.6"></div>
+<button id="flipCard" style="width:100%;margin-top:12px">答えを見る</button>
+<div id="cardRate" class="row hidden"><button id="cardAgain" class="secondary">まだ覚えていない</button><button id="cardKnown">覚えた！</button></div>
+<p class="small" id="cardHint" style="text-align:center;margin-top:12px">思い出してから答えを確認しよう。</p>
+<button id="cardsBack" class="secondary" style="width:100%;margin-top:14px">設定に戻る</button>
+</section>
+<section id="study" class="panel hidden">
+<h2>単語一覧で暗記</h2>
+<p class="sub">覚えたい側を隠して、一覧を見ながら思い出そう。</p>
+<label for="maskSide">隠す項目</label>
+<select id="maskSide"><option value="abbr">アルファベット略称を隠す</option><option value="ja">日本語の意味を隠す</option><option value="none">隠さずに表示</option></select>
+<div class="row"><button id="toggleAll" class="secondary">隠した項目をすべて表示</button><button id="shuffleStudy" class="secondary">順番をシャッフル</button></div>
+<div id="studyList"></div>
+<button id="studyBack" class="secondary" style="width:100%;margin-top:16px">設定に戻る</button>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="meta"><span id="number">第1問</span><span id="scoreNow">正解 0</span></div><div class="progress"><div id="bar" class="bar"></div></div>
+<div class="small" id="instruction"></div><div id="question" class="question"></div>
+<div id="choices" class="choices"></div><div id="typingArea" class="hidden"><input id="typedAnswer" type="text" autocomplete="off" placeholder="答えを入力" aria-label="答えを入力" style="width:100%;min-height:54px;padding:14px;border:1.5px solid #cbdacf;border-radius:13px;font:inherit;font-size:17px;margin-top:18px"><button id="submitTyped" style="width:100%;margin-top:10px">回答する</button><p class="small">登録された正解・別解と完全一致した場合のみ正解になります。</p></div><div id="feedback" class="feedback" aria-live="polite"></div>
+<button id="next" class="hidden" style="width:100%">次の問題へ</button>
+</section>
+<section id="result" class="panel hidden">
+<h2>結果</h2><div id="score" class="score"></div><p id="message" class="sub" style="text-align:center"></p>
+<div class="row"><button id="retry">もう一度挑戦</button><button id="retryMissed" class="secondary">間違えた問題だけ</button><button id="back" class="secondary">設定に戻る</button></div>
+<h2 style="margin-top:24px">間違えた問題</h2><div id="review"></div>
+</section>
+<p class="small" style="text-align:center">学習用クイズ｜回答はこの端末内で処理されます</p>
+</main>
+<script>
+const terms=[
+["AI","人工知能"],["APEC","アジア太平洋経済協力"],["ASEAN","東南アジア諸国連合"],["ATM","現金自動預払機"],["BRICS","ブラジル・ロシア・インド・中国・南アフリカなどの新興国"],["COP","締約国会議"],["CPTPP","環太平洋パートナーシップに関する包括的及び先進的な協定"],["CSR","企業の社会的責任"],["DV","ドメスティック・バイオレンス"],["EPA","経済連携協定"],["EU","欧州連合"],["FTA","自由貿易協定"],["GDP","国内総生産"],["GNI","国民総所得"],["GPS","全地球測位システム"],["IAEA","国際原子力機関"],["ICT","情報通信技術"],["JICA","国際協力機構"],["NAFTA","北米自由貿易協定"],["NGO","非政府組織"],["NIES","新興工業経済地域"],["NPO","非営利組織"],["NPT","核兵器不拡散条約"],["ODA","政府開発援助"],["PKO","国連平和維持活動"],["PL","製造物責任"],["POS","販売時点情報管理"],["PPP","購買力平価"],["RCEP","地域的な包括的経済連携協定"],["SDGs","持続可能な開発目標"],["SNS","ソーシャル・ネットワーキング・サービス"],["UNESCO","国際連合教育科学文化機関"],["UNHCR","国連難民高等弁務官事務所"],["UNICEF","国連児童基金"],["USMCA","米国・メキシコ・カナダ協定"],["WFP","国連世界食糧計画"],["WHO","世界保健機関"]
+];
+let questions=[],index=0,correct=0,missed=[],locked=false,lastDirection="ja",activeMode="choice";
+const $=id=>document.getElementById(id);
+$("total").textContent="登録語数："+terms.length+"語";
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makeQuestions(){
+ const dir=$("direction").value;let n=$("count").value==="all"?terms.length:Number($("count").value);
+ activeMode=$("mode").value;
+ questions=shuffle(terms).slice(0,n).map(t=>({term:t,dir:dir==="mix"?(Math.random()<.5?"ja":"en"):dir}));
+ index=0;correct=0;missed=[];show("quiz");render();
+}
+function retryMissed(){
+ if(!missed.length)return;
+ questions=shuffle(missed);index=0;correct=0;missed=[];activeMode=$("mode").value;show("quiz");render();
+}
+function show(id){["home","study","cards","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+let cardQueue=[],cardIndex=0,cardRevealed=false,cardMastered=new Set(JSON.parse(localStorage.getItem("socialQuizMastered")||"[]"));
+function saveCardProgress(){localStorage.setItem("socialQuizMastered",JSON.stringify([...cardMastered]))}
+function updateCardProgress(){
+ $("cardProgress").textContent=Math.min(cardIndex+1,cardQueue.length)+" / "+cardQueue.length;
+ $("cardMastered").textContent="覚えた "+cardMastered.size+"語";
+ $("cardBar").style.width=(cardIndex/cardQueue.length*100)+"%";
+}
+function renderCard(){
+ if(cardIndex>=cardQueue.length){
+  $("cardFront").textContent="今回のトレーニング終了！";
+  $("cardBack").textContent="覚えた語："+cardMastered.size+" / "+terms.length+"語";
+  $("cardBack").classList.remove("hidden");$("flipCard").classList.add("hidden");$("cardRate").classList.add("hidden");
+  $("cardHint").textContent="「設定に戻る」から、もう一度挑戦できます。";
+  $("cardProgress").textContent=cardQueue.length+" / "+cardQueue.length;$("cardBar").style.width="100%";return;
+ }
+ cardRevealed=false;const t=cardQueue[cardIndex];
+ $("cardDirection").textContent="日本語を見て、略称を思い出そう。";
+ $("cardFront").textContent=t[1];$("cardBack").textContent=t[0];$("cardBack").classList.add("hidden");
+ $("flipCard").textContent="答えを見る";$("flipCard").classList.remove("hidden");$("cardRate").classList.add("hidden");
+ $("cardHint").textContent="頭の中で答えてから、答えを確認しよう。";updateCardProgress();
+}
+function startCards(){
+ cardQueue=shuffle(terms);cardIndex=0;show("cards");renderCard();
+}
+$("openCards").onclick=startCards;
+$("flipCard").onclick=()=>{if(cardIndex>=cardQueue.length)return;cardRevealed=true;$("cardBack").classList.remove("hidden");$("flipCard").classList.add("hidden");$("cardRate").classList.remove("hidden");$("cardHint").textContent="思い出せた？自分で判定して次へ進もう。"};
+$("cardAgain").onclick=()=>{const t=cardQueue[cardIndex];cardQueue.push(t);cardIndex++;renderCard()};
+$("cardKnown").onclick=()=>{cardMastered.add(cardQueue[cardIndex][0]);saveCardProgress();cardIndex++;renderCard()};
+$("cardsBack").onclick=()=>show("home");
+let studyTerms=[...terms],showAllStudy=false;
+function renderStudy(){
+ const side=$("maskSide").value;
+ $("toggleAll").textContent=showAllStudy?"すべて隠す":"隠した項目をすべて表示";
+ $("studyList").innerHTML=studyTerms.map((t,i)=>{
+  const hideAbbr=side==="abbr"&&!showAllStudy,hideJa=side==="ja"&&!showAllStudy;
+  return '<div class="study-row"><div class="study-cell"><strong>略称</strong><span class="'+(hideAbbr?'masked':'')+'">'+(hideAbbr?'••••':t[0])+'</span>'+(hideAbbr?'<br><button class="reveal-one secondary" data-index="'+i+'" data-side="abbr">この語を表示</button>':'')+'</div><div class="study-cell"><strong>日本語の意味</strong><span class="'+(hideJa?'masked':'')+'">'+(hideJa?'••••••':t[1])+'</span>'+(hideJa?'<br><button class="reveal-one secondary" data-index="'+i+'" data-side="ja">この語を表示</button>':'')+'</div></div>';
+ }).join("");
+ document.querySelectorAll(".reveal-one").forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.index),side=b.dataset.side;
+  const cell=b.parentElement;const value=side==="abbr"?studyTerms[i][0]:studyTerms[i][1];
+  cell.querySelector("span").textContent=value;cell.querySelector("span").classList.remove("masked");b.remove();
+ });
+}
+$("openStudy").onclick=()=>{studyTerms=[...terms];showAllStudy=false;show("study");renderStudy()};
+$("maskSide").onchange=()=>{showAllStudy=false;renderStudy()};
+$("toggleAll").onclick=()=>{showAllStudy=!showAllStudy;renderStudy()};
+$("shuffleStudy").onclick=()=>{studyTerms=shuffle(studyTerms);renderStudy()};
+$("studyBack").onclick=()=>show("home");
+function render(){
+ locked=false;const q=questions[index],ja=q.dir==="ja";lastDirection=q.dir;
+ $("number").textContent="第"+(index+1)+"問 / "+questions.length+"問";
+ $("scoreNow").textContent="正解 "+correct+"問";
+ $("bar").style.width=(index/questions.length*100)+"%";
+ $("instruction").textContent=ja?"次の言葉の略称を選ぼう":"次の略称の意味を選ぼう";
+ $("question").textContent=ja?q.term[1]:q.term[0];
+ const correctAnswer=ja?q.term[0]:q.term[1];
+ $("choices").innerHTML="";
+ $("choices").classList.toggle("hidden",activeMode==="typing");
+ $("typingArea").classList.toggle("hidden",activeMode!=="typing");
+ if(activeMode==="typing"){
+  $("typedAnswer").value="";$("typedAnswer").disabled=false;$("submitTyped").disabled=false;
+  setTimeout(()=>$("typedAnswer").focus(),50);
+ }else{
+  const pool=shuffle(terms.filter(t=>t!==q.term)).slice(0,3).map(t=>ja?t[0]:t[1]);
+  const opts=shuffle([correctAnswer,...pool]);
+  opts.forEach(opt=>{const b=document.createElement("button");b.className="choice";b.textContent=opt;b.onclick=()=>answer(b,opt,correctAnswer);$("choices").appendChild(b)});
+ }
+ $("feedback").textContent="";$("feedback").style.background="transparent";$("next").classList.add("hidden");
+}
+function answer(btn,opt,answer){
+ if(locked)return;locked=true;const ok=opt===answer;
+ if(ok){correct++;btn.classList.add("correct");$("feedback").textContent="正解！";$("feedback").style.color="#247343"}
+ else{btn.classList.add("wrong");$("feedback").textContent="不正解。正解は「"+answer+"」";$("feedback").style.color="#a33b30";missed.push(questions[index])}
+ [...$("choices").children].forEach(b=>{b.disabled=true;if(b.textContent===answer)b.classList.add("correct")});
+ $("scoreNow").textContent="正解 "+correct+"問";$("next").textContent=index===questions.length-1?"結果を見る":"次の問題へ";$("next").classList.remove("hidden");
+}
+function submitTyped(){
+ if(locked||activeMode!=="typing")return;
+ const q=questions[index],ja=q.dir==="ja",typed=$("typedAnswer").value;
+ const expected=ja?q.term[0]:q.term[1];
+ const ok=typed===expected;
+ locked=true;$("typedAnswer").disabled=true;$("submitTyped").disabled=true;
+ if(ok){correct++;$("feedback").textContent="正解！";$("feedback").style.color="#247343";$("feedback").style.background="#e8f5eb";}
+ else{missed.push(q);$("feedback").textContent="不正解。模範解答："+expected+"\\n登録された正解と完全一致する必要があります。";$("feedback").style.color="#873d33";$("feedback").style.background="#fff1ee";}
+ $("scoreNow").textContent="正解 "+correct+"問";
+ $("next").textContent=index===questions.length-1?"結果を見る":"次の問題へ";$("next").classList.remove("hidden");
+}
+$("submitTyped").onclick=submitTyped;
+$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")submitTyped()});
+$("next").onclick=()=>{index++;if(index<questions.length)render();else finish()};
+function finish(){
+ show("result");$("bar").style.width="100%";$("score").textContent=correct+" / "+questions.length;
+ $("message").textContent=correct===questions.length?"全問正解！すばらしい！":correct/questions.length>=.8?"よくできたね！間違えた問題を確認しよう。":"間違えた問題を復習して、もう一度挑戦しよう！";
+ $("review").innerHTML=missed.length?missed.map(q=>'<div class="review-item"><b>'+(q.dir==="ja"?q.term[1]:q.term[0])+'</b><br>答え：'+(q.dir==="ja"?q.term[0]:q.term[1])+'</div>').join(""):'<p class="sub">間違いなし！</p>';
+ $("retryMissed").disabled=missed.length===0;
+}
+$("start").onclick=makeQuestions;$("retry").onclick=makeQuestions;$("retryMissed").onclick=retryMissed;$("back").onclick=()=>show("home");
+</script>
+
+<style id="folio-device-optimization">
+/* SOCIAL QUIZ DEVICE OPTIMIZATION — 2026 */
+html{scroll-padding-top:12px}
+body{overflow-x:clip}
+button,select,input{touch-action:manipulation}
+@media (pointer:coarse){button{min-height:48px}select,input{font-size:16px}}
+@media (min-width:760px) and (max-width:1100px){main{max-width:780px;padding-left:24px;padding-right:24px}.panel{padding:28px}header{padding-top:42px;padding-bottom:52px}}
+@media (max-width:420px){main{padding-left:12px;padding-right:12px}.panel{padding:18px}}
+
+</style>
+
+<style id="social-quiz-device-v2">
+/* Responsive refinement: compact tablets and landscape phones */
+@media (min-width:600px) and (max-width:759px){header{padding:34px 22px 38px}main{width:min(100% - 32px,720px);padding:0 0 36px}.panel{padding:22px}}
+@media (max-width:600px){header h1{font-size:clamp(24px,7vw,34px);line-height:1.25}header p{font-size:13px;line-height:1.7}main{width:calc(100% - 24px)}.panel{border-radius:16px}}
+@media (orientation:landscape) and (max-height:520px){header{padding-top:22px;padding-bottom:24px}main{padding-bottom:24px}}
+</style>
+</body></html>
