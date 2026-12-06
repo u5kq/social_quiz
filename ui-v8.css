@@ -120,3 +120,82 @@ button:disabled{cursor:not-allowed}
 
 /* Hide the legacy count badge until all entries are genuinely distinct questions. */
 .bank-count{display:none!important}
+
+
+/* UI 8.1 — prevent text and illustration collisions */
+.hero-art{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:18px 18px 14px;
+  overflow:hidden;
+}
+.hero-art svg{
+  display:block;
+  flex:0 1 auto;
+  width:min(100%,470px);
+  height:auto;
+  max-height:250px;
+}
+.hero-art .hero-stamp{
+  position:static;
+  inset:auto;
+  align-self:flex-end;
+  flex:none;
+  margin:0 2px 0 0;
+  max-width:100%;
+  white-space:normal;
+  z-index:2;
+}
+.quick-search{z-index:12;min-width:0}
+.quick-search .search-results{
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  right:0;
+  width:100%;
+  max-width:none;
+  max-height:min(320px,55vh);
+  overflow:auto;
+  margin:0;
+  z-index:40;
+}
+.mode-card{min-width:0}
+.mode-card>*{min-width:0}
+.image-mode-card:after{z-index:0;pointer-events:none}
+.image-mode-card>*{position:relative;z-index:1}
+.mode-card small,.subject small,.hero p,.record-topline h3{
+  overflow-wrap:anywhere;
+}
+.record-topline>div:first-child{min-width:0;flex:1}
+.record-level{flex:none}
+.answer-btn{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.answers{min-width:0}
+.panel,.visual-stage{min-width:0}
+@media(max-width:760px){
+  .hero-art{
+    min-height:0;
+    max-height:none;
+    padding:10px 12px 12px;
+    gap:4px;
+  }
+  .hero-art svg{width:min(84%,350px);max-height:174px}
+  .hero-art .hero-stamp{
+    align-self:flex-end;
+    margin-right:2px;
+    padding:7px 10px;
+  }
+  .hero-stamp b{font-size:10px}
+  .hero-stamp span{font-size:9px}
+  .quick-search .search-results{max-height:48vh}
+  .record-topline{min-width:0}
+}
+@media(max-width:390px){
+  .hero-art svg{width:min(86%,320px);max-height:150px}
+  .hero-art .hero-stamp{padding:6px 9px}
+  .hero-stamp b{font-size:9px}
+  .hero-stamp span{font-size:8px}
+  .record-topline h3{font-size:14px;line-height:1.55}
+}
