@@ -1,0 +1,18 @@
+/* Social Quiz 5.0 — analysis and written-answer tools */
+.visual-tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px}
+.visual-tool-btn{border:0;border-radius:12px;padding:12px 15px;background:#20372a;color:#fff;font-size:12px;font-weight:850}
+.visual-tool-btn.secondary{background:#edf2ee;color:#3e6248;border:1px solid #dce7de}
+.visual-analysis-result{display:none;margin-top:12px;padding:15px 16px;border:1px solid #dce8de;background:#f5f9f5;border-radius:15px}
+.visual-analysis-result.show{display:block}
+.visual-analysis-result>b{display:block;font-size:13px;color:#355d40}
+.visual-analysis-result small{display:block;color:#7c897f;font-size:10px;line-height:1.7;margin-top:5px}
+.visual-analysis-result ul{padding-left:19px;margin:10px 0 0;color:#52665a;font-size:12px;line-height:1.9}
+.visual-analysis-result textarea{display:block;width:100%;margin-top:12px;border:1px solid #dce5dd;border-radius:11px;padding:12px;font:inherit;font-size:13px;resize:vertical;background:#fff;color:#1c2820}
+.written-check{margin-top:9px;border:0;border-radius:10px;padding:10px 14px;background:#20372a;color:#fff;font-size:11px;font-weight:800}
+.written-ok{display:block;color:#287247;margin-top:12px}.written-ng{display:block;color:#9a5947;margin-top:12px}
+#writtenResult p{font-size:12px;color:#59675d;line-height:1.7;margin:7px 0}
+.written-caution{font-size:10px!important;color:#8b918b!important}
+.memory-tip{margin-top:10px;padding:11px 13px;background:#f1f6f1;border-radius:11px;text-align:left}
+.memory-tip b{display:block;color:#42684b;font-size:11px;margin-bottom:4px}
+.memory-tip span{display:block;color:#586b5d;font-size:11px;line-height:1.7}
+@media(max-width:520px){.visual-tools{display:grid;grid-template-columns:1fr 1fr}.visual-tool-btn{padding:11px 8px;font-size:10px}}
